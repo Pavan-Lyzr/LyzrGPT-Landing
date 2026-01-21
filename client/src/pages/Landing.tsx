@@ -136,8 +136,8 @@ export default function Landing() {
     { id: 'v-anthropic', name: 'Anthropic', icon: Bot, position: { top: '5%', right: '5%' }, delay: 0.3 },
     { id: 'v-bedrock', name: 'Amazon Bedrock', icon: Database, position: { top: '50%', left: '0%' }, delay: 0.2 },
     { id: 'v-groq', name: 'Groq', icon: Cpu, position: { top: '50%', right: '0%' }, delay: 0.4 },
-    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '2%', left: '5%' }, delay: 0.5 },
-    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '0%', right: '5%' }, delay: 0.6 },
+    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '-5%', left: '5%' }, delay: 0.5 },
+    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '-8%', right: '5%' }, delay: 0.6 },
   ];
 
   return (
