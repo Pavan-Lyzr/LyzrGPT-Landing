@@ -84,9 +84,8 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
         const x2 = toRect.left + toRect.width / 2 - contRect.left;
         const y2 = toRect.top + toRect.height / 2 - contRect.top;
 
-        // Implement orthogonal (stepped) lines based on hand drawing
-        // Draw line with right angles
-        const midX = x1 + (x2 - x1) * 0.4; // Mid point for the bend
+        // Orthogonal lines matching the hand drawing
+        // We use a stepped approach to avoid overlapping with text or other tiles
         setPath(`M ${x1} ${y1} L ${x1} ${y2} L ${x2} ${y2}`);
       }
     };
@@ -127,15 +126,13 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
 };
 
 export default function Landing() {
-  const { scrollYProgress } = useScroll();
-  
   const vendors = [
-    { id: 'v-openai', name: 'OpenAI', icon: BrainCircuit, position: { top: '15%', left: '8%' }, delay: 0.1 },
-    { id: 'v-anthropic', name: 'Anthropic', icon: Bot, position: { top: '15%', right: '15%' }, delay: 0.3 },
-    { id: 'v-bedrock', name: 'Amazon Bedrock', icon: Database, position: { top: '15%', left: '38%' }, delay: 0.2 },
-    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '15%', left: '15%' }, delay: 0.5 },
-    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '15%', right: '20%' }, delay: 0.6 },
-    { id: 'v-groq', name: 'Groq', icon: Cpu, position: { top: '40%', right: '4%' }, delay: 0.4 },
+    { id: 'v-openai', name: 'OpenAI', icon: BrainCircuit, position: { top: '10%', left: '10%' }, delay: 0.1 },
+    { id: 'v-anthropic', name: 'Anthropic', icon: Bot, position: { top: '10%', right: '10%' }, delay: 0.3 },
+    { id: 'v-bedrock', name: 'Amazon Bedrock', icon: Database, position: { top: '22%', left: '35%' }, delay: 0.2 },
+    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '12%', left: '12%' }, delay: 0.5 },
+    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '12%', right: '12%' }, delay: 0.6 },
+    { id: 'v-groq', name: 'Groq', icon: Cpu, position: { top: '40%', right: '5%' }, delay: 0.4 },
   ];
 
   return (
@@ -143,7 +140,7 @@ export default function Landing() {
       <Navigation />
 
       {/* HERO SECTION */}
-      <section id="hero-container" className="relative pt-40 pb-20 md:pt-56 md:pb-40 px-6 overflow-hidden min-h-screen flex flex-col items-center justify-center">
+      <section id="hero-container" className="relative pt-48 pb-24 md:pt-64 md:pb-48 px-6 overflow-hidden min-h-screen flex flex-col items-center justify-center">
         {/* Background Grid */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#E3D0C2_1px,transparent_1px),linear-gradient(to_bottom,#E3D0C2_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.1] -z-10" />
         
@@ -159,7 +156,7 @@ export default function Landing() {
             variants={staggerContainer}
             className="flex flex-col items-center"
           >
-            <motion.div variants={fadeInUp} className="mb-6">
+            <motion.div variants={fadeInUp} className="mb-8">
               <span className="text-[#71514F] text-xs font-bold tracking-[0.4em] uppercase opacity-40">
                 LYZRGPT
               </span>
@@ -167,16 +164,16 @@ export default function Landing() {
 
             <motion.h1 
               variants={fadeInUp}
-              className="font-serif text-5xl md:text-7xl font-medium leading-[1.15] mb-16 text-[#27272A] max-w-4xl"
+              className="font-serif text-5xl md:text-7xl font-medium leading-[1.15] mb-20 text-[#27272A] max-w-4xl px-4"
             >
-              Model Agnostic and <br/>Secure Enterprise AI
+              Model Agnostic and <br className="hidden md:block"/>Secure Enterprise AI
             </motion.h1>
 
             {/* Main Search Bar - Pill Style */}
             <motion.div 
               id="main-search-bar"
               variants={fadeInUp}
-              className="w-full max-w-3xl relative group mb-32 z-30"
+              className="w-full max-w-3xl relative group mb-40 z-30"
             >
               <div className="relative flex items-center bg-white border border-[#E3D0C2] rounded-full p-2 shadow-sm focus-within:shadow-md focus-within:border-[#71514F]/30 transition-all duration-500">
                 <div className="pl-6 pr-4">
@@ -195,7 +192,7 @@ export default function Landing() {
               </div>
             </motion.div>
 
-            {/* Vendor Tiles - Positioned according to hand drawing */}
+            {/* Vendor Tiles - Spaced properly away from search bar and text */}
             {vendors.map((v) => (
               <div key={v.id} className="hidden md:block">
                 <VendorTile id={v.id} name={v.name} icon={v.icon} position={v.position} delay={v.delay} />
