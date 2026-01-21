@@ -24,13 +24,12 @@ export function Navigation() {
           <img src={logoUrl} alt="Lyzr Logo" className="h-8 w-auto" />
         </Link>
       </div>
-
       <div className="fixed top-8 left-0 right-0 z-50 flex justify-center px-6 pointer-events-none">
         <motion.header
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-6 md:gap-8 px-6 md:px-10 py-3 rounded-full border border-[#E3D0C2]/30 bg-[#27272A] text-[#F3EFEA] shadow-2xl backdrop-blur-md transition-all duration-500 hover:border-[#71514F]/40 pointer-events-auto"
+          className="flex items-center gap-6 md:gap-8 px-6 md:px-10 py-3 rounded-full border border-[#E3D0C2]/30 text-[#F3EFEA] shadow-2xl backdrop-blur-md transition-all duration-500 hover:border-[#71514F]/40 pointer-events-auto bg-[#4A2F2D]"
         >
           <nav className="hidden md:flex items-center gap-8 lg:gap-10">
             {navItems.map((item) => (
