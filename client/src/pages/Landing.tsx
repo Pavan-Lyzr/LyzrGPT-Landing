@@ -130,13 +130,13 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
       <motion.path
         d={path}
         stroke="#71514F"
-        strokeWidth="2"
-        strokeDasharray="6 6"
+        strokeWidth="3"
+        strokeDasharray="8 8"
         fill="none"
         initial={{ opacity: 0 }}
         animate={{ 
-          opacity: 0.3,
-          strokeDashoffset: [0, -30]
+          opacity: 0.4,
+          strokeDashoffset: [0, -40]
         }}
         transition={{
           opacity: { duration: 1, delay },
