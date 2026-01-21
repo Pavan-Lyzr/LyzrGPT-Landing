@@ -1,16 +1,14 @@
 import { Navigation } from "@/components/Navigation";
 import { BrainCircuit, Users, Lock, Scale } from "lucide-react";
-import { SiOpenai, SiGoogle, SiAmazon, SiPerplexity } from "react-icons/si";
+import { SiNvidia, SiAccenture, SiAmazon } from "react-icons/si";
 
 import productPreviewUrl from "@assets/image_1768999357435.png";
 
-const vendors = [
-  { name: "OpenAI", icon: SiOpenai },
-  { name: "Google", icon: SiGoogle },
-  { name: "Amazon Bedrock", icon: SiAmazon },
-  { name: "Groq", icon: () => <span className="font-bold text-sm" style={{ fontFamily: "'Noto Sans', sans-serif" }}>G</span> },
-  { name: "Perplexity", icon: SiPerplexity },
-  { name: "Anthropic", icon: () => <span className="font-bold text-sm" style={{ fontFamily: "'Noto Sans', sans-serif" }}>A</span> },
+const customers = [
+  { name: "NVIDIA", icon: SiNvidia },
+  { name: "Deloitte", icon: () => <span className="font-bold text-base text-[#71514F]" style={{ fontFamily: "'Noto Sans', sans-serif" }}>D</span> },
+  { name: "Accenture", icon: SiAccenture },
+  { name: "AWS", icon: SiAmazon },
 ];
 
 const valueBlocks = [
@@ -47,20 +45,20 @@ export default function Landing() {
                 </h1>
               </div>
 
-              {/* B. VENDOR LOGO STRIP - ICON ONLY */}
+              {/* B. CUSTOMER LOGOS */}
               <div>
-                <div className="flex items-center gap-6">
-                  {vendors.map((vendor) => (
+                <div className="flex items-center gap-10">
+                  {customers.map((customer) => (
                     <div
-                      key={vendor.name}
-                      className="flex flex-col items-center gap-1 opacity-50 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
+                      key={customer.name}
+                      className="flex items-center gap-2 opacity-50 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
                     >
-                      <vendor.icon className="w-4 h-4 text-[#71514F]" />
+                      <customer.icon className="w-5 h-5 text-[#71514F]" />
                       <span 
-                        className="text-[8px] font-bold tracking-wide uppercase text-[#27272A]/60"
+                        className="text-xs font-bold tracking-wide text-[#27272A]/70"
                         style={{ fontFamily: "'Noto Sans', sans-serif" }}
                       >
-                        {vendor.name}
+                        {customer.name}
                       </span>
                     </div>
                   ))}
