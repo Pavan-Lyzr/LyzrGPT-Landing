@@ -67,17 +67,17 @@ export default function Landing() {
 
               {/* C. VALUE PROPOSITION BLOCKS - SINGLE ROW */}
               <div id="features">
-                <div className="flex flex-wrap gap-4">
+                <div className="grid grid-cols-4 gap-3">
                   {valueBlocks.map((block) => (
                     <div
                       key={block.title}
-                      className="flex-1 min-w-[140px] flex items-start gap-3 p-5 bg-white border border-[#E3D0C2]/50 rounded-xl"
+                      className="flex items-start gap-2 p-4 bg-white border border-[#E3D0C2]/50 rounded-xl"
                     >
-                      <div className="p-2 bg-[#F3EFEA] rounded-lg shrink-0">
-                        <block.icon className="w-4 h-4 text-[#71514F]" />
+                      <div className="p-1.5 bg-[#F3EFEA] rounded-lg shrink-0">
+                        <block.icon className="w-3.5 h-3.5 text-[#71514F]" />
                       </div>
                       <span 
-                        className="text-xs font-medium text-[#27272A] leading-relaxed"
+                        className="text-[11px] font-medium text-[#27272A] leading-snug"
                         style={{ fontFamily: "'Noto Sans', sans-serif" }}
                       >
                         {block.title}
