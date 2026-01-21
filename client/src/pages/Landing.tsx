@@ -67,7 +67,7 @@ export default function Landing() {
             </div>
 
             {/* RIGHT COLUMN - PRODUCT UI PREVIEW */}
-            <div className="flex-1 lg:flex-[2.2] flex justify-end -mr-8">
+            <div className="flex-1 lg:flex-[2.8] flex justify-end -mr-8">
               <div className="w-full">
                 <div className="rounded-l-2xl border border-[#E3D0C2]/50 border-r-0 overflow-hidden bg-white shadow-sm">
                   <img 
@@ -90,7 +90,7 @@ export default function Landing() {
               {valueBlocks.map((block) => (
                 <div
                   key={block.title}
-                  className="group flex flex-col gap-5 p-6 border border-[#E3D0C2]/40 rounded-2xl h-full hover:border-[#71514F]/30 transition-all duration-300"
+                  className="group flex flex-col gap-5 p-4 h-full"
                 >
                   <block.icon className="w-10 h-10 text-[#71514F]" />
                   <span 
