@@ -47,15 +47,15 @@ export default function Landing() {
 
               {/* B. VENDOR LOGO STRIP - ICON ONLY */}
               <div>
-                <div className="flex flex-wrap items-center gap-8">
+                <div className="flex items-center gap-6">
                   {vendors.map((vendor) => (
                     <div
                       key={vendor.name}
-                      className="flex flex-col items-center gap-2 opacity-60 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
+                      className="flex flex-col items-center gap-1 opacity-50 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
                     >
-                      <vendor.icon className="w-6 h-6 text-[#71514F]" />
+                      <vendor.icon className="w-4 h-4 text-[#71514F]" />
                       <span 
-                        className="text-[9px] font-bold tracking-wide uppercase text-[#27272A]/60"
+                        className="text-[8px] font-bold tracking-wide uppercase text-[#27272A]/60"
                         style={{ fontFamily: "'Noto Sans', sans-serif" }}
                       >
                         {vendor.name}
