@@ -47,15 +47,15 @@ export default function Landing() {
 
               {/* B. CUSTOMER LOGOS */}
               <div>
-                <div className="flex items-center gap-10">
+                <div className="flex items-center gap-12">
                   {customers.map((customer) => (
                     <div
                       key={customer.name}
-                      className="flex items-center gap-2 opacity-50 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
+                      className="flex items-center gap-3 opacity-60 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
                     >
-                      <customer.icon className="w-5 h-5 text-[#71514F]" />
+                      <customer.icon className="w-7 h-7 text-[#71514F]" />
                       <span 
-                        className="text-xs font-bold tracking-wide text-[#27272A]/70"
+                        className="text-base font-bold tracking-wide text-[#27272A]/80"
                         style={{ fontFamily: "'Noto Sans', sans-serif" }}
                       >
                         {customer.name}
@@ -84,19 +84,19 @@ export default function Landing() {
           {/* C. VALUE PROPOSITION BLOCKS - FULL WIDTH 4-COLUMN ROW */}
           <div id="features" className="w-full">
             <div 
-              className="grid gap-4"
+              className="grid gap-5"
               style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}
             >
               {valueBlocks.map((block) => (
                 <div
                   key={block.title}
-                  className="flex items-center gap-3 p-5 bg-white border border-[#E3D0C2]/50 rounded-xl h-full"
+                  className="group flex flex-col gap-4 p-6 bg-white border border-[#E3D0C2]/40 rounded-2xl h-full hover:border-[#71514F]/30 hover:shadow-md transition-all duration-300"
                 >
-                  <div className="p-2 bg-[#F3EFEA] rounded-lg shrink-0">
-                    <block.icon className="w-4 h-4 text-[#71514F]" />
+                  <div className="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-[#F3EFEA] to-[#E3D0C2]/50 rounded-xl group-hover:from-[#71514F]/10 group-hover:to-[#71514F]/20 transition-all duration-300">
+                    <block.icon className="w-6 h-6 text-[#71514F]" />
                   </div>
                   <span 
-                    className="text-sm font-medium text-[#27272A] leading-snug"
+                    className="text-base font-semibold text-[#27272A] leading-snug"
                     style={{ fontFamily: "'Noto Sans', sans-serif" }}
                   >
                     {block.title}
