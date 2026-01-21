@@ -1,0 +1,112 @@
+You are updating an existing hero section.
+
+⚠️ Do NOT redesign the page.
+⚠️ Do NOT change copy, colors, fonts, or component structure.
+This is a layout + layering fix only.
+
+BUG DESCRIPTION
+
+The floating model provider pills (OpenAI, Anthropic, Bedrock, Groq, Google, Perplexity):
+
+Visually overlap and interrupt the hero headline text
+
+Compete with the headline instead of supporting it
+
+Break editorial hierarchy
+
+REQUIRED FIX (STRICT)
+1️⃣ Establish explicit visual layers
+
+Define three z-index layers:
+
+Layer 3 (Highest)
+→ Hero headline & subtext
+→ Must NEVER be overlapped by any decorative elements
+
+Layer 2 (Middle)
+→ Provider pills
+
+Layer 1 (Lowest)
+→ Dotted connector lines / background grid
+
+Headline text must always visually dominate.
+
+2️⃣ Reposition provider pills into headline negative space
+
+Provider pills must NOT intersect headline glyphs
+
+Offset pills around the text block:
+
+left
+
+right
+
+slightly below
+
+No pill may cross the vertical bounds of the headline container
+
+Use absolute positioning relative to a hero wrapper, not the viewport.
+
+3️⃣ Allow pills to float around, not over
+
+Maintain existing slow float animation
+
+Clamp movement using:
+
+maxTranslateY: 6px
+
+maxTranslateX: 4px
+
+Prevent animation from drifting into the headline zone
+
+4️⃣ Optional visual polish (ONLY if needed)
+
+If pills feel too close after repositioning:
+
+Reduce pill opacity to ~90%
+
+OR slightly reduce scale (0.96 – 0.98)
+Do not add shadows or blur.
+
+CONSTRAINTS (DO NOT BREAK)
+
+Do not change:
+
+copy
+
+fonts
+
+colors
+
+search bar
+
+section spacing
+
+Do not introduce new components
+
+Do not alter overall hero height
+
+No new animations
+
+ACCEPTANCE CRITERIA
+
+Headline reads uninterrupted, clean, and authoritative
+
+Pills feel supportive, not dominant
+
+Visual hierarchy is restored:
+
+Eyebrow → Headline → Pills → Search bar
+
+
+Design feels editorial and enterprise-grade
+
+IMPLEMENTATION HINT (DO NOT EXPOSE)
+
+Use:
+
+a bounding container for headline
+
+pill positions computed relative to that container
+
+explicit z-index rules instead of relying on DOM order
