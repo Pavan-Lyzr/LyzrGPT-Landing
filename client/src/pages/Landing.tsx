@@ -24,7 +24,6 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-[#F3EFEA] text-[#27272A]">
       <Navigation />
-
       <main className="px-8 py-12 lg:py-16">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
@@ -96,7 +95,7 @@ export default function Landing() {
                   <img 
                     src={productPreviewUrl} 
                     alt="Lyzr Product Interface Preview" 
-                    className="w-full h-auto"
+                    className="w-full h-auto ml-[1px] mr-[1px]"
                   />
                 </div>
               </div>
@@ -105,7 +104,6 @@ export default function Landing() {
           </div>
         </div>
       </main>
-
       {/* FOOTER */}
       <footer className="bg-[#27272A] text-[#F3EFEA]/60 py-12 px-8 mt-24 border-t border-[#E3D0C2]/10">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
