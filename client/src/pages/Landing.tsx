@@ -15,7 +15,7 @@ const vendors = [
 
 const valueBlocks = [
   { title: "Model Agnostic", icon: BrainCircuit },
-  { title: "Agent Registry for everyone to use agents", icon: Users },
+  { title: "Agent Registry", icon: Users },
   { title: "Data Sovereignty", icon: Lock },
   { title: "Responsible AI", icon: Scale },
 ];
@@ -25,11 +25,13 @@ export default function Landing() {
     <div className="min-h-screen bg-[#F3EFEA] text-[#27272A]">
       <Navigation />
       <main className="px-8 py-12 lg:py-16">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-7xl mx-auto flex flex-col gap-12">
+          
+          {/* TWO COLUMN HERO SECTION */}
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
             
             {/* LEFT COLUMN */}
-            <div className="flex-1 flex flex-col gap-12">
+            <div className="flex-1 flex flex-col gap-10">
               
               {/* A. HERO TEXT BLOCK */}
               <div className="pt-4">
@@ -64,44 +66,48 @@ export default function Landing() {
                   ))}
                 </div>
               </div>
-
-              {/* C. VALUE PROPOSITION BLOCKS - SINGLE ROW */}
-              <div id="features">
-                <div className="grid grid-cols-4 gap-3">
-                  {valueBlocks.map((block) => (
-                    <div
-                      key={block.title}
-                      className="flex items-start gap-2 p-4 bg-white border border-[#E3D0C2]/50 rounded-xl"
-                    >
-                      <div className="p-1.5 bg-[#F3EFEA] rounded-lg shrink-0">
-                        <block.icon className="w-3.5 h-3.5 text-[#71514F]" />
-                      </div>
-                      <span 
-                        className="text-[11px] font-medium text-[#27272A] leading-snug"
-                        style={{ fontFamily: "'Noto Sans', sans-serif" }}
-                      >
-                        {block.title}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
 
             {/* RIGHT COLUMN - PRODUCT UI PREVIEW */}
             <div className="flex-1 lg:flex-[1.5] flex justify-end">
-              <div className="sticky top-24 w-full max-w-none">
-                <div className="rounded-2xl border border-[#E3D0C2]/50 overflow-hidden bg-white shadow-sm ml-auto">
+              <div className="w-full">
+                <div className="rounded-2xl border border-[#E3D0C2]/50 overflow-hidden bg-white shadow-sm">
                   <img 
                     src={productPreviewUrl} 
                     alt="Lyzr Product Interface Preview" 
-                    className="w-full h-auto ml-[1px] mr-[1px]"
+                    className="w-full h-auto"
                   />
                 </div>
               </div>
             </div>
 
           </div>
+
+          {/* C. VALUE PROPOSITION BLOCKS - FULL WIDTH 4-COLUMN ROW */}
+          <div id="features" className="w-full">
+            <div 
+              className="grid gap-4"
+              style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}
+            >
+              {valueBlocks.map((block) => (
+                <div
+                  key={block.title}
+                  className="flex items-center gap-3 p-5 bg-white border border-[#E3D0C2]/50 rounded-xl h-full"
+                >
+                  <div className="p-2 bg-[#F3EFEA] rounded-lg shrink-0">
+                    <block.icon className="w-4 h-4 text-[#71514F]" />
+                  </div>
+                  <span 
+                    className="text-sm font-medium text-[#27272A] leading-snug"
+                    style={{ fontFamily: "'Noto Sans', sans-serif" }}
+                  >
+                    {block.title}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
         </div>
       </main>
       {/* FOOTER */}
