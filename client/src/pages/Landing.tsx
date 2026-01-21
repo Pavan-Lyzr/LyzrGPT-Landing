@@ -46,17 +46,17 @@ export default function Landing() {
                 </h1>
               </div>
 
-              {/* B. VENDOR LOGO STRIP - 6 BOXES */}
+              {/* B. VENDOR LOGO STRIP - ICON ONLY */}
               <div>
-                <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+                <div className="flex flex-wrap items-center gap-8">
                   {vendors.map((vendor) => (
                     <div
                       key={vendor.name}
-                      className="flex flex-col items-center justify-center gap-2 p-4 bg-white border border-[#E3D0C2]/50 rounded-xl"
+                      className="flex flex-col items-center gap-2 opacity-60 hover:opacity-100 hover:-translate-y-0.5 transition-all duration-300 cursor-default"
                     >
-                      <vendor.icon className="w-5 h-5 text-[#71514F]/60" />
+                      <vendor.icon className="w-6 h-6 text-[#71514F]" />
                       <span 
-                        className="text-[10px] font-bold tracking-wide uppercase text-[#27272A]/60 text-center"
+                        className="text-[9px] font-bold tracking-wide uppercase text-[#27272A]/60"
                         style={{ fontFamily: "'Noto Sans', sans-serif" }}
                       >
                         {vendor.name}
@@ -66,19 +66,19 @@ export default function Landing() {
                 </div>
               </div>
 
-              {/* C. VALUE PROPOSITION BLOCKS - 4 MEDIUM BOXES */}
+              {/* C. VALUE PROPOSITION BLOCKS - SINGLE ROW */}
               <div id="features">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex flex-wrap gap-4">
                   {valueBlocks.map((block) => (
                     <div
                       key={block.title}
-                      className="flex items-start gap-4 p-6 bg-white border border-[#E3D0C2]/50 rounded-xl"
+                      className="flex-1 min-w-[140px] flex items-start gap-3 p-5 bg-white border border-[#E3D0C2]/50 rounded-xl"
                     >
                       <div className="p-2 bg-[#F3EFEA] rounded-lg shrink-0">
-                        <block.icon className="w-5 h-5 text-[#71514F]" />
+                        <block.icon className="w-4 h-4 text-[#71514F]" />
                       </div>
                       <span 
-                        className="text-sm font-medium text-[#27272A] leading-relaxed"
+                        className="text-xs font-medium text-[#27272A] leading-relaxed"
                         style={{ fontFamily: "'Noto Sans', sans-serif" }}
                       >
                         {block.title}
@@ -90,9 +90,9 @@ export default function Landing() {
             </div>
 
             {/* RIGHT COLUMN - PRODUCT UI PREVIEW */}
-            <div className="flex-1 lg:flex-[1.2]">
-              <div className="sticky top-24">
-                <div className="rounded-2xl border border-[#E3D0C2]/50 overflow-hidden bg-white shadow-sm">
+            <div className="flex-1 lg:flex-[1.5] flex justify-end">
+              <div className="sticky top-24 w-full max-w-none">
+                <div className="rounded-2xl border border-[#E3D0C2]/50 overflow-hidden bg-white shadow-sm ml-auto">
                   <img 
                     src={productPreviewUrl} 
                     alt="Lyzr Product Interface Preview" 
