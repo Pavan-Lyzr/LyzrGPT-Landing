@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { 
   ArrowRight, 
   Search, 
@@ -32,16 +32,40 @@ const staggerContainer = {
   }
 };
 
-const VendorTile = ({ name, icon: Icon, position, delay = 0, id }: { name: string, icon: any, position: { top?: string, bottom?: string, left?: string, right?: string }, delay?: number, id: string }) => {
+const VendorTile = ({ name, icon: Icon, position, delay = 0, id, resetTrigger }: { name: string, icon: any, position: { top?: string, bottom?: string, left?: string, right?: string }, delay?: number, id: string, resetTrigger: number }) => {
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  
+  const springX = useSpring(dragX, { damping: 20, stiffness: 100 });
+  const springY = useSpring(dragY, { damping: 20, stiffness: 100 });
+
+  useEffect(() => {
+    if (resetTrigger > 0) {
+      dragX.set(0);
+      dragY.set(0);
+    }
+  }, [resetTrigger, dragX, dragY]);
+
   return (
     <motion.div
       id={id}
+      drag
+      dragConstraints={{ left: -150, right: 150, top: -150, bottom: 150 }}
+      dragElastic={0.2}
+      dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ 
         opacity: 0.9, 
         scale: 0.97,
         y: [0, -6, 0],
-        x: [0, 4, 0]
+        x: [0, 4, 0],
+      }}
+      style={{
+        position: 'absolute',
+        ...position,
+        zIndex: 20,
+        x: springX,
+        y: springY
       }}
       transition={{
         opacity: { duration: 0.8, delay },
@@ -59,12 +83,7 @@ const VendorTile = ({ name, icon: Icon, position, delay = 0, id }: { name: strin
           delay: delay
         }
       }}
-      style={{
-        position: 'absolute',
-        ...position,
-        zIndex: 20
-      }}
-      className="flex items-center gap-3 px-4 py-3 bg-white border border-[#E3D0C2] rounded-xl shadow-sm hover:shadow-md hover:border-[#71514F]/30 transition-all duration-300 cursor-default group whitespace-nowrap"
+      className="flex items-center gap-3 px-4 py-3 bg-white border border-[#E3D0C2] rounded-xl shadow-sm hover:shadow-md hover:border-[#71514F]/30 transition-all duration-300 cursor-grab active:cursor-grabbing group whitespace-nowrap"
     >
       <div className="p-1.5 bg-[#F3EFEA] rounded-lg group-hover:bg-[#E3D0C2] transition-colors">
         <Icon className="w-4 h-4 text-[#71514F]" />
@@ -111,13 +130,13 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
       <motion.path
         d={path}
         stroke="#71514F"
-        strokeWidth="3"
-        strokeDasharray="8 8"
+        strokeWidth="2"
+        strokeDasharray="6 6"
         fill="none"
         initial={{ opacity: 0 }}
         animate={{ 
-          opacity: 0.4,
-          strokeDashoffset: [0, -40]
+          opacity: 0.3,
+          strokeDashoffset: [0, -30]
         }}
         transition={{
           opacity: { duration: 1, delay },
@@ -133,13 +152,25 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
 };
 
 export default function Landing() {
+  const [resetTrigger, setResetTrigger] = useState(0);
+  
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setResetTrigger(prev => prev + 1);
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   const vendors = [
-    { id: 'v-openai', name: 'OpenAI', icon: BrainCircuit, position: { top: '5%', left: '5%' }, delay: 0.1 },
-    { id: 'v-anthropic', name: 'Anthropic', icon: Bot, position: { top: '5%', right: '5%' }, delay: 0.3 },
-    { id: 'v-bedrock', name: 'Amazon Bedrock', icon: Database, position: { top: '50%', left: '0%' }, delay: 0.2 },
-    { id: 'v-groq', name: 'Groq', icon: Cpu, position: { top: '50%', right: '0%' }, delay: 0.4 },
-    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '-5%', left: '5%' }, delay: 0.5 },
-    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '-8%', right: '5%' }, delay: 0.6 },
+    { id: 'v-openai', name: 'OpenAI', icon: BrainCircuit, position: { top: '10%', left: '12%' }, delay: 0.1 },
+    { id: 'v-anthropic', name: 'Anthropic', icon: Bot, position: { top: '10%', right: '12%' }, delay: 0.3 },
+    { id: 'v-bedrock', name: 'Amazon Bedrock', icon: Database, position: { top: '50%', left: '4%' }, delay: 0.2 },
+    { id: 'v-groq', name: 'Groq', icon: Cpu, position: { top: '50%', right: '4%' }, delay: 0.4 },
+    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '0%', left: '12%' }, delay: 0.5 },
+    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '-3%', right: '12%' }, delay: 0.6 },
   ];
 
   return (
@@ -183,6 +214,7 @@ export default function Landing() {
             <motion.div 
               id="main-search-bar"
               variants={fadeInUp}
+              onMouseEnter={() => setResetTrigger(prev => prev + 1)}
               className="w-full max-w-3xl relative group mb-12 z-30"
             >
               <div className="relative flex items-center bg-white border border-[#E3D0C2] rounded-full p-2 shadow-sm focus-within:shadow-md focus-within:border-[#71514F]/30 transition-all duration-500">
@@ -202,12 +234,12 @@ export default function Landing() {
               </div>
             </motion.div>
 
-            {/* Layer 2: Vendor Tiles - Positioned in negative space */}
+            {/* Layer 2: Vendor Tiles - Draggable & Auto-resetting */}
             <div className="absolute inset-0 z-20 pointer-events-none">
               <div className="relative w-full h-full pointer-events-auto">
                 {vendors.map((v) => (
                   <div key={v.id} className="hidden md:block">
-                    <VendorTile id={v.id} name={v.name} icon={v.icon} position={v.position} delay={v.delay} />
+                    <VendorTile id={v.id} name={v.name} icon={v.icon} position={v.position} delay={v.delay} resetTrigger={resetTrigger} />
                   </div>
                 ))}
               </div>
