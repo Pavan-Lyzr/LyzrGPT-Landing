@@ -67,9 +67,9 @@ export default function Landing() {
             </div>
 
             {/* RIGHT COLUMN - PRODUCT UI PREVIEW */}
-            <div className="flex-1 lg:flex-[1.8] flex justify-end">
+            <div className="flex-1 lg:flex-[2.2] flex justify-end -mr-8">
               <div className="w-full">
-                <div className="rounded-2xl border border-[#E3D0C2]/50 overflow-hidden bg-white shadow-sm">
+                <div className="rounded-l-2xl border border-[#E3D0C2]/50 border-r-0 overflow-hidden bg-white shadow-sm">
                   <img 
                     src={productPreviewUrl} 
                     alt="Lyzr Product Interface Preview" 
