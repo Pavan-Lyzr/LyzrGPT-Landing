@@ -15,6 +15,8 @@ import { LeadFormDialog } from "@/components/LeadFormDialog";
 import { Button } from "@/components/ui/button";
 import { useState, useRef, useEffect } from "react";
 
+import logoUrl from "@assets/Lyzr_logo_Black_(2)_1768997589069.png";
+
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
@@ -109,13 +111,13 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
       <motion.path
         d={path}
         stroke="#71514F"
-        strokeWidth="1"
-        strokeDasharray="4 4"
+        strokeWidth="3"
+        strokeDasharray="8 8"
         fill="none"
         initial={{ opacity: 0 }}
         animate={{ 
-          opacity: 0.15,
-          strokeDashoffset: [0, -20]
+          opacity: 0.4,
+          strokeDashoffset: [0, -40]
         }}
         transition={{
           opacity: { duration: 1, delay },
@@ -164,8 +166,8 @@ export default function Landing() {
             {/* Layer 3: Eyebrow & Headline */}
             <div className="relative z-30 mb-20">
               <motion.div variants={fadeInUp} className="mb-8">
-                <span className="text-[#71514F] text-xs font-bold tracking-[0.4em] uppercase opacity-40">
-                  LYZRGPT
+                <span className="text-[#71514F] text-xs font-bold tracking-[0.4em] opacity-40">
+                  LyzrGPT
                 </span>
               </motion.div>
 

@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { LeadFormDialog } from "./LeadFormDialog";
 
+import logoUrl from "@assets/Lyzr_logo_Black_(2)_1768997589069.png";
+
 export function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -25,7 +27,7 @@ export function Navigation() {
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 z-50">
-          <span className="font-serif text-2xl font-bold tracking-tight text-[#71514F]">Lyzr</span>
+          <img src={logoUrl} alt="Lyzr Logo" className="h-8 w-auto" />
         </Link>
 
         {/* Desktop Nav */}
