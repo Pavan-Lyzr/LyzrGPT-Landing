@@ -4,6 +4,15 @@
 
 This is a premium enterprise landing page for Lyzr, an AI platform company. The project follows a strict visual design system emphasizing a calm, editorial, and enterprise-grade aesthetic. The application is a full-stack TypeScript project with a React frontend and Express backend, featuring lead capture functionality for demo requests and contact forms.
 
+## Recent Changes (January 2026)
+
+- **Homepage Refactored**: Changed from hero-banner style to product-forward two-column layout
+- **Navigation**: Sticky top nav with Lyzr logo (left), nav pills (center), Contact Sales CTA (right)
+- **Layout Structure**:
+  - Left column: Hero text block, 6 vendor logo boxes, 4 value proposition cards
+  - Right column: Large product UI preview image
+- **Vendor Logos**: Using react-icons/si for brand logos (OpenAI, Google, Amazon, Perplexity)
+
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
