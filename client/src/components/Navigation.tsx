@@ -36,7 +36,8 @@ export function Navigation() {
               <a
                 key={item.label}
                 href={item.href}
-                className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F3EFEA]/60 hover:text-[#F3EFEA] transition-colors whitespace-nowrap font-sans"
+                className="text-[10px] font-bold tracking-[0.2em] uppercase text-[#F3EFEA]/60 hover:text-[#F3EFEA] transition-colors whitespace-nowrap"
+                style={{ fontFamily: "'Noto Sans', sans-serif" }}
               >
                 {item.label}
               </a>
@@ -47,7 +48,8 @@ export function Navigation() {
             <LeadFormDialog type="contact">
               <Button
                 variant="ghost"
-                className="h-10 px-6 text-[10px] font-bold tracking-[0.2em] uppercase text-[#F3EFEA] hover:bg-[#71514F] hover:text-[#F3EFEA] rounded-full transition-all duration-300 no-default-hover-elevate no-default-active-elevate font-sans"
+                className="h-10 px-6 text-[10px] font-bold tracking-[0.2em] uppercase text-[#F3EFEA] hover:bg-[#71514F] hover:text-[#F3EFEA] rounded-full transition-all duration-300 no-default-hover-elevate no-default-active-elevate"
+                style={{ fontFamily: "'Noto Sans', sans-serif" }}
               >
                 Contact Sales
               </Button>
