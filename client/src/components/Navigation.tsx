@@ -16,19 +16,19 @@ export function Navigation() {
   ];
 
   return (
-    <header className="sticky top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 bg-[#F3EFEA] border-b border-[#E3D0C2]/30">
+    <header className="sticky top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-4 bg-[#F3EFEA]">
       <div className="flex items-center">
         <Link href="/" className="flex items-center">
           <img src={logoUrl} alt="Lyzr Logo" className="h-7 w-auto" />
         </Link>
       </div>
 
-      <nav className="hidden md:flex items-center gap-3">
+      <nav className="hidden md:flex items-center gap-8">
         {navItems.map((item) => (
           <a
             key={item.label}
             href={item.href}
-            className="px-5 py-2 rounded-full border border-[#E3D0C2]/50 bg-white text-xs font-bold tracking-widest uppercase text-[#27272A] hover:border-[#71514F]/30 hover:bg-[#F3EFEA] transition-colors"
+            className="text-xs font-bold tracking-widest uppercase text-[#27272A]/70 hover:text-[#71514F] transition-colors"
             style={{ fontFamily: "'Noto Sans', sans-serif" }}
           >
             {item.label}

@@ -69,7 +69,7 @@ export default function Landing() {
             </div>
 
             {/* RIGHT COLUMN - PRODUCT UI PREVIEW */}
-            <div className="flex-1 lg:flex-[1.5] flex justify-end">
+            <div className="flex-1 lg:flex-[1.8] flex justify-end">
               <div className="w-full">
                 <div className="rounded-2xl border border-[#E3D0C2]/50 overflow-hidden bg-white shadow-sm">
                   <img 
