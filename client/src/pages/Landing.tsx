@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useAnimationFrame } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { 
   ArrowRight, 
   Search, 
@@ -30,43 +30,21 @@ const staggerContainer = {
   }
 };
 
-const VendorTile = ({ name, icon: Icon, position, delay = 0 }: { name: string, icon: any, position: { top?: string, bottom?: string, left?: string, right?: string }, delay?: number }) => {
-  const [isHovered, setIsHovered] = useState(false);
-  const tileRef = useRef<HTMLDivElement>(null);
-  const [linePoints, setLinePoints] = useState<{ x1: number, y1: number, x2: number, y2: number } | null>(null);
-
-  useEffect(() => {
-    const updateLine = () => {
-      const searchBar = document.getElementById('main-search-bar');
-      if (tileRef.current && searchBar) {
-        const tileRect = tileRef.current.getBoundingClientRect();
-        const searchRect = searchBar.getBoundingClientRect();
-        
-        // Calculate relative points for the SVG overlay
-        // We'll use absolute screen coordinates and let the SVG handle it or 
-        // calculate relative to the hero section container.
-        // For simplicity, we'll assume a parent relative container.
-      }
-    };
-    updateLine();
-    window.addEventListener('resize', updateLine);
-    return () => window.removeEventListener('resize', updateLine);
-  }, []);
-
+const VendorTile = ({ name, icon: Icon, position, delay = 0, id }: { name: string, icon: any, position: { top?: string, bottom?: string, left?: string, right?: string }, delay?: number, id: string }) => {
   return (
     <motion.div
-      ref={tileRef}
+      id={id}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ 
         opacity: 1, 
         scale: 1,
-        y: [0, -10, 0] 
+        y: [0, -8, 0] 
       }}
       transition={{
         opacity: { duration: 0.8, delay },
         scale: { duration: 0.8, delay },
         y: {
-          duration: 4,
+          duration: 5,
           repeat: Infinity,
           ease: "easeInOut",
           delay: delay
@@ -77,17 +55,12 @@ const VendorTile = ({ name, icon: Icon, position, delay = 0 }: { name: string, i
         ...position,
         zIndex: 20
       }}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      className="flex items-center gap-3 px-4 py-3 bg-white border border-[#E3D0C2] rounded-xl shadow-sm hover:shadow-md hover:border-[#71514F]/30 transition-all duration-300 cursor-default group"
+      className="flex items-center gap-3 px-4 py-3 bg-white border border-[#E3D0C2] rounded-xl shadow-sm hover:shadow-md hover:border-[#71514F]/30 transition-all duration-300 cursor-default group whitespace-nowrap"
     >
       <div className="p-1.5 bg-[#F3EFEA] rounded-lg group-hover:bg-[#E3D0C2] transition-colors">
         <Icon className="w-4 h-4 text-[#71514F]" />
       </div>
       <span className="font-sans text-sm font-medium text-[#27272A]">{name}</span>
-      
-      {/* Animated Connector Line Placeholder logic would go here */}
-      {/* For the requested "dynamic animation as if data is flowing" */}
     </motion.div>
   );
 };
@@ -110,15 +83,16 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
         const y1 = fromRect.top + fromRect.height / 2 - contRect.top;
         const x2 = toRect.left + toRect.width / 2 - contRect.left;
         const y2 = toRect.top + toRect.height / 2 - contRect.top;
-        
-        // Create a path with a slight curve or straight line
-        setPath(`M ${x1} ${y1} L ${x2} ${y2}`);
+
+        // Implement orthogonal (stepped) lines based on hand drawing
+        // Draw line with right angles
+        const midX = x1 + (x2 - x1) * 0.4; // Mid point for the bend
+        setPath(`M ${x1} ${y1} L ${x1} ${y2} L ${x2} ${y2}`);
       }
     };
     
     updatePath();
     window.addEventListener('resize', updatePath);
-    // Interval to handle floating positions
     const interval = setInterval(updatePath, 16);
     return () => {
       window.removeEventListener('resize', updatePath);
@@ -134,17 +108,15 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
         strokeWidth="1"
         strokeDasharray="4 4"
         fill="none"
-        initial={{ pathLength: 0, opacity: 0 }}
+        initial={{ opacity: 0 }}
         animate={{ 
-          pathLength: 1, 
-          opacity: 0.2,
+          opacity: 0.15,
           strokeDashoffset: [0, -20]
         }}
         transition={{
-          pathLength: { duration: 1, delay },
           opacity: { duration: 1, delay },
           strokeDashoffset: {
-            duration: 2,
+            duration: 3,
             repeat: Infinity,
             ease: "linear"
           }
@@ -156,15 +128,14 @@ const DottedConnector = ({ fromId, toId, delay = 0 }: { fromId: string, toId: st
 
 export default function Landing() {
   const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, -50]);
-
+  
   const vendors = [
-    { id: 'v-openai', name: 'OpenAI', icon: BrainCircuit, position: { top: '15%', left: '10%' }, delay: 0.1 },
-    { id: 'v-anthropic', name: 'Anthropic', icon: Bot, position: { top: '15%', right: '10%' }, delay: 0.3 },
-    { id: 'v-bedrock', name: 'Amazon Bedrock', icon: Database, position: { top: '45%', left: '5%' }, delay: 0.2 },
-    { id: 'v-groq', name: 'Groq', icon: Cpu, position: { top: '45%', right: '5%' }, delay: 0.4 },
-    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '15%', left: '10%' }, delay: 0.5 },
-    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '15%', right: '10%' }, delay: 0.6 },
+    { id: 'v-openai', name: 'OpenAI', icon: BrainCircuit, position: { top: '15%', left: '8%' }, delay: 0.1 },
+    { id: 'v-anthropic', name: 'Anthropic', icon: Bot, position: { top: '15%', right: '15%' }, delay: 0.3 },
+    { id: 'v-bedrock', name: 'Amazon Bedrock', icon: Database, position: { top: '15%', left: '38%' }, delay: 0.2 },
+    { id: 'v-perplexity', name: 'Perplexity', icon: Search, position: { bottom: '15%', left: '15%' }, delay: 0.5 },
+    { id: 'v-google', name: 'Google', icon: Network, position: { bottom: '15%', right: '20%' }, delay: 0.6 },
+    { id: 'v-groq', name: 'Groq', icon: Cpu, position: { top: '40%', right: '4%' }, delay: 0.4 },
   ];
 
   return (
@@ -172,9 +143,9 @@ export default function Landing() {
       <Navigation />
 
       {/* HERO SECTION */}
-      <section id="hero-container" className="relative pt-32 pb-20 md:pt-48 md:pb-32 px-6 overflow-hidden min-h-[90vh] flex flex-col justify-center">
-        {/* Background Grid - subtle as in reference */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#E3D0C2_1px,transparent_1px),linear-gradient(to_bottom,#E3D0C2_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.15] -z-10" />
+      <section id="hero-container" className="relative pt-40 pb-20 md:pt-56 md:pb-40 px-6 overflow-hidden min-h-screen flex flex-col items-center justify-center">
+        {/* Background Grid */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#E3D0C2_1px,transparent_1px),linear-gradient(to_bottom,#E3D0C2_1px,transparent_1px)] bg-[size:40px_40px] opacity-[0.1] -z-10" />
         
         {/* Connector Lines */}
         {vendors.map((v) => (
@@ -189,23 +160,23 @@ export default function Landing() {
             className="flex flex-col items-center"
           >
             <motion.div variants={fadeInUp} className="mb-6">
-              <span className="text-[#71514F] text-xs font-bold tracking-[0.4em] uppercase opacity-60">
+              <span className="text-[#71514F] text-xs font-bold tracking-[0.4em] uppercase opacity-40">
                 LYZRGPT
               </span>
             </motion.div>
 
             <motion.h1 
               variants={fadeInUp}
-              className="font-serif text-5xl md:text-7xl font-medium leading-[1.15] mb-12 text-[#27272A] max-w-4xl"
+              className="font-serif text-5xl md:text-7xl font-medium leading-[1.15] mb-16 text-[#27272A] max-w-4xl"
             >
               Model Agnostic and <br/>Secure Enterprise AI
             </motion.h1>
 
-            {/* Main Search Bar - Pill Style from reference */}
+            {/* Main Search Bar - Pill Style */}
             <motion.div 
               id="main-search-bar"
               variants={fadeInUp}
-              className="w-full max-w-3xl relative group mb-20"
+              className="w-full max-w-3xl relative group mb-32 z-30"
             >
               <div className="relative flex items-center bg-white border border-[#E3D0C2] rounded-full p-2 shadow-sm focus-within:shadow-md focus-within:border-[#71514F]/30 transition-all duration-500">
                 <div className="pl-6 pr-4">
@@ -213,7 +184,7 @@ export default function Landing() {
                 </div>
                 <input
                   type="text"
-                  placeholder="Ask anything across all AI vendors and models..."
+                  placeholder="Ask LyzrGPT about anything"
                   className="flex-1 py-4 bg-transparent text-lg focus:outline-none placeholder:text-muted-foreground/50 font-sans font-light"
                   readOnly
                 />
@@ -224,10 +195,10 @@ export default function Landing() {
               </div>
             </motion.div>
 
-            {/* Vendor Tiles */}
+            {/* Vendor Tiles - Positioned according to hand drawing */}
             {vendors.map((v) => (
-              <div id={v.id} key={v.id} className="hidden md:block">
-                <VendorTile name={v.name} icon={v.icon} position={v.position} delay={v.delay} />
+              <div key={v.id} className="hidden md:block">
+                <VendorTile id={v.id} name={v.name} icon={v.icon} position={v.position} delay={v.delay} />
               </div>
             ))}
           </motion.div>
