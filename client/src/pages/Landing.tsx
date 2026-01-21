@@ -36,7 +36,7 @@ export default function Landing() {
               {/* A. HERO TEXT BLOCK */}
               <div className="pt-4">
                 <p 
-                  className="text-[#71514F] text-sm font-bold tracking-widest uppercase mb-4"
+                  className="text-[#71514F] text-sm font-bold tracking-widest mb-4"
                   style={{ fontFamily: "'Noto Sans', sans-serif" }}
                 >
                   LyzrGPT
