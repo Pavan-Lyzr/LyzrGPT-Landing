@@ -84,19 +84,17 @@ export default function Landing() {
           {/* C. VALUE PROPOSITION BLOCKS - FULL WIDTH 4-COLUMN ROW */}
           <div id="features" className="w-full">
             <div 
-              className="grid gap-5"
+              className="grid gap-6"
               style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}
             >
               {valueBlocks.map((block) => (
                 <div
                   key={block.title}
-                  className="group flex flex-col gap-4 p-6 bg-white border border-[#E3D0C2]/40 rounded-2xl h-full hover:border-[#71514F]/30 hover:shadow-md transition-all duration-300"
+                  className="group flex flex-col gap-5 p-6 border border-[#E3D0C2]/40 rounded-2xl h-full hover:border-[#71514F]/30 transition-all duration-300"
                 >
-                  <div className="w-12 h-12 flex items-center justify-center bg-gradient-to-br from-[#F3EFEA] to-[#E3D0C2]/50 rounded-xl group-hover:from-[#71514F]/10 group-hover:to-[#71514F]/20 transition-all duration-300">
-                    <block.icon className="w-6 h-6 text-[#71514F]" />
-                  </div>
+                  <block.icon className="w-10 h-10 text-[#71514F]" />
                   <span 
-                    className="text-base font-semibold text-[#27272A] leading-snug"
+                    className="text-lg font-semibold text-[#27272A] leading-snug"
                     style={{ fontFamily: "'Noto Sans', sans-serif" }}
                   >
                     {block.title}
