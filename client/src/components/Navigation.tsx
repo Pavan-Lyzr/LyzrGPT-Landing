@@ -25,12 +25,16 @@ export function Navigation() {
     >
       <div className="container mx-auto px-6 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 z-50">
-          <span className="font-serif text-2xl font-bold tracking-tight text-[#71514F]">Lyzr</span>
+          <img 
+            src="/lyzr-logo.png" 
+            alt="Lyzr" 
+            className="h-8 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {["Platform", "Solutions", "Developers", "Pricing"].map((item) => (
+          {["Features", "Comparison", "Responsible AI & Guardrails", "Contact Sales"].map((item) => (
             <a 
               key={item} 
               href={`#${item.toLowerCase()}`}
@@ -42,16 +46,7 @@ export function Navigation() {
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
-          <LeadFormDialog type="contact">
-            <Button variant="ghost" className="hover:text-[#71514F] hover:bg-[#71514F]/5">
-              Contact Sales
-            </Button>
-          </LeadFormDialog>
-          <LeadFormDialog type="demo">
-            <Button className="bg-[#71514F] hover:bg-[#5a403e] text-white shadow-lg shadow-[#71514F]/20">
-              Schedule Demo
-            </Button>
-          </LeadFormDialog>
+          
         </div>
 
         {/* Mobile Toggle */}
