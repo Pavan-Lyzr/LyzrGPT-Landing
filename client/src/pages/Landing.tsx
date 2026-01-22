@@ -26,10 +26,10 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto flex flex-col gap-12">
           
           {/* TWO COLUMN HERO SECTION */}
-          <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
+          <div className="flex flex-col lg:flex-row lg:flex-nowrap gap-12 lg:gap-16">
             
             {/* LEFT COLUMN */}
-            <div className="flex-1 flex flex-col gap-10">
+            <div className="flex-shrink-0 w-full lg:w-[340px] flex flex-col gap-10">
               
               {/* A. HERO TEXT BLOCK */}
               <div className="pt-4">
@@ -67,7 +67,7 @@ export default function Landing() {
             </div>
 
             {/* RIGHT COLUMN - PRODUCT UI PREVIEW */}
-            <div className="flex-1 lg:flex-[2.8] flex justify-end -mr-8">
+            <div className="flex-1 flex justify-end -mr-8">
               <div className="w-full">
                 <div className="rounded-l-2xl border border-[#E3D0C2]/50 border-r-0 overflow-hidden bg-white shadow-sm">
                   <img 
