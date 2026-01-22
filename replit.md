@@ -9,9 +9,13 @@ This is a premium enterprise landing page for Lyzr, an AI platform company. The 
 - **Homepage Refactored**: Changed from hero-banner style to product-forward two-column layout
 - **Navigation**: Sticky top nav with Lyzr logo (left), nav pills (center), Contact Sales CTA (right)
 - **Layout Structure**:
-  - Left column: Hero text block, 6 vendor logo boxes, 4 value proposition cards
-  - Right column: Large product UI preview image
-- **Vendor Logos**: Using react-icons/si for brand logos (OpenAI, Google, Amazon, Perplexity)
+  - Left column: Hero text block, customer logos (NVIDIA, Deloitte, Accenture, AWS)
+  - Right column: Large product UI preview image flush to right edge
+  - 4 value proposition cards in horizontal row below
+- **New Features Section**: 2-column layout with Agent Gallery, Model Selector, Memory Pocket images
+- **New Comparison Section**: Radar chart image comparing LyzrGPT vs alternatives, feature comparison table
+- **New Safeguards Section**: Responsible AI + Data Air Lock with placeholder flow diagrams
+- **Customer Logos**: Using react-icons/si for brand logos (NVIDIA, Accenture, AWS)
 
 ## User Preferences
 
