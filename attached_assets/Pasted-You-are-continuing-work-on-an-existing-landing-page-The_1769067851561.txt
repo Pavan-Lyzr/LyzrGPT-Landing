@@ -1,0 +1,268 @@
+You are continuing work on an existing landing page.
+⚠️ The homepage / hero section is already complete.
+⚠️ DO NOT modify or refactor the hero.
+Your task is to implement only the following sections, in order:
+
+Features
+
+Comparison
+
+Safeguards / Responsible AI
+
+GLOBAL CONSTRAINTS (VERY IMPORTANT)
+
+Follow the previously shared screenshots and wireframes exactly
+
+Do not invent copy, flows, or visuals
+
+Do not add marketing fluff
+
+Keep typography, colors, spacing consistent with the homepage
+
+Minimal animations only where explicitly mentioned
+
+SECTION 1 — FEATURES
+Intent
+
+Show what LyzrGPT can do, using product UI previews, not marketing text.
+
+This section should feel like a guided product tour, frozen in time.
+
+Layout
+
+Section title at top: “Features”
+
+Below it: a 2-column layout
+
+LEFT COLUMN                         RIGHT COLUMN
+----------------------------------------------------------
+Agent Gallery UI                    Model Selector UI
+(Agents grid)                       (Vendor + model dropdown)
+
+Agent Conversation Preview          Memory Pocket / Import Flow
+(Conversation screen)               (Step walkthrough modal)
+
+Left Column (2 stacked blocks)
+Block 1 — Agent Gallery
+
+Use the agent grid screenshot you shared earlier
+
+Dark UI container
+
+Rounded corners
+
+Label (small, subtle):
+
+“Agent Gallery”
+
+Interaction
+
+On hover of the entire block:
+
+very slight elevation (opacity / translateY only)
+
+No clickable behavior required
+
+Block 2 — Agent Conversation Preview
+
+Use the agent conversation screenshot you shared
+
+Static image
+
+Caption below image:
+
+“Agent conversations in LyzrGPT”
+
+Right Column (2 stacked blocks)
+Block 3 — Model Selector
+
+Use the model/vendor dropdown screenshot
+
+Must show:
+
+OpenAI
+
+Amazon Bedrock
+
+Google
+
+Anthropic
+
+Perplexity
+
+Groq
+
+Hover animation
+
+On hover of a model row:
+
+subtle background highlight
+
+no click navigation
+
+Block 4 — Memory Pocket / Context Import
+
+Use the Memory Pocket screenshot
+
+Show:
+
+ChatGPT
+
+Claude (Coming soon)
+
+Gemini (Coming soon)
+
+Animated walkthrough (simple)
+
+Step 1: highlight ChatGPT
+
+Step 2: show “Importing…”
+
+Step 3: show “Success”
+
+Loop animation slowly
+
+This is a visual demo only, no real logic.
+
+SECTION 2 — COMPARISON
+Intent
+
+Show why LyzrGPT is different, visually and analytically.
+
+Layout
+
+Section title: “Comparison”
+
+Vertical stacking:
+
+Radar Chart
+(Above)
+
+Comparison Table
+(Below)
+
+Radar Chart
+
+Use an SVG or canvas radar chart
+
+Axes exactly as shown in your image:
+
+Results-driven
+
+Meticulous
+
+Collaborative
+
+Customer-oriented
+
+Principled
+
+Adaptable
+
+Rules
+
+Two profiles only:
+
+LyzrGPT
+
+Generic alternatives
+
+Animate drawing on scroll
+
+Very muted colors
+
+Comparison Table
+
+Use the table layout you shared earlier
+
+Highlight LyzrGPT column subtly
+
+No aggressive colors
+
+Checkmarks / crosses only where shown in image
+
+This should read like a boardroom slide, not a blog table.
+
+SECTION 3 — SAFEGUARDS / RESPONSIBLE AI
+Intent
+
+Explain trust, compliance, and data protection visually.
+
+Layout
+
+Section title:
+“Responsible AI + Data Air Lock”
+
+Content structure:
+
+Text explanation (top)
+
+Flow diagrams (middle)
+[ Leave space for 2 isometric flowcharts ]
+
+Architecture diagram (bottom)
+
+Flowchart Placeholders
+
+Create two empty containers side-by-side
+
+Label them:
+
+“Air-Gapped Flow (Placeholder)”
+
+“Enterprise VPC Flow (Placeholder)”
+
+⚠️ Do NOT invent diagrams
+⚠️ These will be added later
+
+Architecture Diagram
+
+Use the Responsible AI architecture image you shared
+
+Full width
+
+No overlay UI
+
+Caption below:
+
+“Responsible AI by design — built into the agent architecture”
+
+RESPONSIVE RULES (ALL SECTIONS)
+
+Tablet:
+
+2-column sections stack cleanly
+
+Mobile:
+
+Single column
+
+Images scale proportionally
+
+No content hidden
+
+WHAT NOT TO DO
+
+❌ Do not add CTAs
+❌ Do not add pricing
+❌ Do not add testimonials
+❌ Do not add new copy
+❌ Do not restyle hero or footer
+
+ACCEPTANCE CRITERIA
+
+When complete:
+
+Landing page reads as:
+
+What LyzrGPT is
+
+What it can do
+
+Why it’s better
+
+Why it’s safe
+
+Everything feels product-led, enterprise-ready, calm
+
+UI screenshots do the talking, not words
